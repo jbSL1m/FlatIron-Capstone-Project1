@@ -16,6 +16,6 @@ export function usePicks() {
 
 export function useMatchup(gameId) {
     const query = usePicks();
-    const game = query.data?.picks.find((pick) => pick.gameId === gameId)
+    const game = query.data?.picks.find((pick) => pick.game_id === gameId)
     return {...query, game};
 }
