@@ -5,10 +5,12 @@
 // link that matches the current URL so we can style it differently.
 import { NavLink } from "react-router-dom";
 
-
+// A component is a reusable piece of UI. This function returns the JSX
+// (HTML-like markup) that describes what the navigation bar looks like.
 export default function NavBar() {
     return (
-        
+        // <header> is a semantic HTML tag for the top section of the page.
+        // className is how React says "class" (class is a reserved word in JavaScript).
         <header className="navbar">
             {/* The brand link always goes to the home page ("/"). */}
             <NavLink to="/" className="brand">
