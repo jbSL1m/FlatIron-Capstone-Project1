@@ -21,6 +21,7 @@ export default function Layout() {
                 security and privacy measure that stops the new page from seeing
                 where the visitor came from. */}
             <footer className="footer">
+                Picks from {" "}
                 <a href="https://www.nopunt.com" target="_blank" rel="noreferrer">
                     NoPunt
                 </a>
