@@ -1,5 +1,5 @@
 // Helper that turns a confidence number into a text label (e.g. "72%").
-import { formatConfidence } from '../utils/format'
+import { formatConfidence } from '../utilities/format'
 
 // A small bar that visually shows how confident the model is.
 // `value` is a decimal between 0 and 1 (e.g. 0.72 means 72%).

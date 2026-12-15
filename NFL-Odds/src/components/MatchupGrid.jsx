@@ -6,7 +6,7 @@ import MatchupCard from './MatchupCard'
 export default function MatchupGrid({ picks }) {
     // Copy the array with [...picks] so we don't reorder the original,
     // then sort by kickoff time (converted to Date objects for comparison).
-    const sorted = [...picks].sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))
+    const sorted = [...picks].sort((a, b) => new Date(a.kickoff_at) - new Date(b.kickoff_at))
     return (
         <div className="grid">
             {/* Make one MatchupCard per pick. `key` helps React track each card. */}

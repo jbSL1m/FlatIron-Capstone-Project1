@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import TeamBadge from './TeamBadge'
 import ConfidenceBar from './ConfidenceBar'
 // Helper that turns the kickoff timestamp into a readable date/time string.
-import { formatKickoff } from '../utils/format'
+import { formatKickoff } from '../utilities/format'
 
 // A clickable card summarizing one game and the model's pick.
 // `pick` is an object describing the game (teams, kickoff, pick, confidence).
@@ -26,7 +26,7 @@ export default function MatchupCard({ pick }) {
             </div>
             {/* Game start time, formatted for display. */}
             <p className="kickoff">
-                {formatKickoff(pick.kickoff)}
+                {formatKickoff(pick.kickoff_at)}
             </p>
             {/* Bar showing how confident the model is in its pick. */}
             <ConfidenceBar value={pick.confidence} />
