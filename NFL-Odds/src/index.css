@@ -1,111 +1,97 @@
+/* src/index.css — styles for the whole app.
+   In CSS, comments go between slash-star and star-slash, like this one. */
+
+/* :root holds CSS variables (names starting with --) you can reuse everywhere.
+   Change a color here and it changes across the whole app. */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  --bg: #f5f6f8;      /* page background */
+  --card: #ffffff;    /* card and panel background */
+  --text: #1d2330;    /* main text color */
+  --muted: #5f6b7a;   /* grey text for less important info */
+  --accent: #0b5cd5;  /* blue used for links, picks and bars */
+  --border: #dde1e7;  /* light grey borders */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* Make width/height include padding and borders (much easier to reason about). */
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+/* Full-height column so the footer sits at the bottom of short pages. */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+/* Center the content and stop it getting too wide on big screens. */
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 24px 16px; flex: 1; }
 
-body {
-  margin: 0;
+/* ---------- Header / navbar ---------- */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center; /* name left, links right */
+  padding: 14px 24px; background: #13294b; /* dark navy */
 }
+.navbar a { color: #fff; text-decoration: none; margin-left: 20px; }
+.navbar .brand { margin-left: 0; font-weight: 700; font-size: 1.2rem; }
+/* NavLink adds the class "active" to the current page's link: underline it. */
+.navbar nav a.active { border-bottom: 2px solid #fff; }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+/* ---------- Headings ---------- */
+h1 { margin: 0 0 4px; }
+.subtitle { margin: 0 0 24px; color: var(--muted); }
+.status { font-weight: 600; }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* ---------- Card grid (Home page) ---------- */
+/* Fit as many 280px-wide columns as the screen allows:
+   1 on phones, 2 on tablets, 3 on wide screens. No extra phone rules needed. */
+.grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
+.card {
+  display: block; padding: 16px; background: var(--card);
+  border: 1px solid var(--border); border-radius: 10px; /* rounded corners */
+  color: inherit; text-decoration: none; /* don't make the card text look like a link */
+  transition: box-shadow 0.15s, transform 0.15s; /* smooth hover animation */
+}
+/* On mouse hover or keyboard focus, lift the card slightly. */
+.card:hover, .card:focus-visible {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); transform: translateY(-2px);
+}
+.card-teams { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; }
+.at { color: var(--muted); }
+.kickoff { color: var(--muted); margin: 8px 0 12px; font-size: 0.9rem; }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+/* ---------- Team badge ---------- */
+.team { font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.team-pick { color: var(--accent); } /* the picked team is blue */
+.pick-tag {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+  background: var(--accent); color: #fff; padding: 2px 6px; border-radius: 4px;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
+/* ---------- Confidence bar ---------- */
+.confidence { display: flex; align-items: center; gap: 10px; }
+/* The grey track; overflow: hidden keeps the fill inside its rounded corners. */
+.confidence-track { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+/* The blue fill; its width is set in ConfidenceBar.jsx. */
+.confidence-fill { height: 100%; background: var(--accent); }
+.confidence-label { font-weight: 600; min-width: 3ch; }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ---------- Matchup page detail panel ---------- */
+.back { display: inline-block; margin-bottom: 16px; }
+/* Two columns: labels on the left, values on the right. */
+.detail {
+  display: grid; grid-template-columns: max-content 1fr; gap: 14px 24px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px; max-width: 520px;
 }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; font-weight: 600; }
+
+/* ---------- Messages, About page, footer ---------- */
+.state { color: var(--muted); }
+.state-error { color: #b42318; } /* red for errors */
+.state button { margin-top: 8px; padding: 8px 14px; cursor: pointer; }
+.about { max-width: 650px; line-height: 1.6; } /* narrower text is easier to read */
+.note { color: var(--muted); font-size: 0.9rem; }
+.footer { text-align: center; padding: 16px; color: var(--muted); font-size: 0.85rem; }
