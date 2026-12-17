@@ -6,6 +6,7 @@ import PickDetail from "../components/PickDetail";
 import LoadingState from "../components/LoadingState";
 import ErrorState from "../components/ErrorState";
 import { formatKickoff } from "../utilities/format";
+import TeamBadge from "../components/TeamBadge";
 
 export default function MatchupPage() {
   // useParams reads the placeholders from the route "/matchup/:gameId".
@@ -48,9 +49,11 @@ export default function MatchupPage() {
         ← All matchups
       </Link>
 
-      {/* e.g. "KC @ BUF" */}
-      <h1>
-        {game.away_team} @ {game.home_team}
+      {/* Both teams with 72px logos and full names. */}
+      <h1 className="matchup-title">
+        <TeamBadge abbr={game.away_team} size={72} showName />
+        <span className="at">@</span>
+        <TeamBadge abbr={game.home_team} size={72} showName />
       </h1>
 
       <p className="subtitle">{formatKickoff(game.kickoff_at)}</p>

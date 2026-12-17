@@ -1,4 +1,4 @@
-// src/utils/teams.js
+// src/utilities/teams.js
 // A lookup table: team abbreviation -> full name and logo image address.
 // NoPunt doesn't send logos, so the app keeps this list itself.
 
