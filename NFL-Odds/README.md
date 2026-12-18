@@ -1,16 +1,111 @@
-# React + Vite
+# NFL Matchups
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React app that shows every game in the current NFL week, along with a
+prediction model's pick for each game: which team it expects to win, how
+confident it is, and by how many points.
 
-Currently, two official plugins are available:
+**User goal:** As an NFL fan, I want to see this week's games and the model's
+pick for each one, so I can quickly tell who is favored and by how much.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Live site: <your Netlify address here>
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Home page with a card for every game this week, sorted by kickoff time
+- Team logos, kickoff times in your own time zone, and a confidence bar
+- Click any card to open a Matchup page with the full prediction
+- About page explaining the app and its data source
+- Loading, error and "not found" messages
+- Responsive layout: 1 column on phones, up to 3 on wide screens
 
-## Expanding the ESLint configuration
+## Built with
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React (JavaScript) with Vite
+- React Router for page routing
+- TanStack Query for fetching and caching API data
+- Plain CSS for styling
+
+## Setup
+
+You need Node.js (LTS version) installed.
+
+1. Download or clone this repository.
+2. Open a terminal in the project folder and install the packages:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open the address shown in the terminal (usually http://localhost:5173).
+
+To build the production version into the `dist` folder:
+
+```bash
+npm run build
+```
+
+## API
+
+This app uses the free NoPunt NFL picks API. No API key is needed.
+
+- Base URL: `https://www.nopunt.com/api`
+- Endpoint: `GET /picks.json` returns the current week's games and picks
+- Limits: 60 requests per minute; responses are cached for about 5 minutes
+
+Fields used:
+
+| Field | Meaning |
+| --- | --- |
+| `game_id` | Unique game ID, used in the Matchup page URL |
+| `away_team`, `home_team` | Team abbreviations |
+| `pick_team` | Team the model picks to win |
+| `confidence` | Model's win probability for its pick (0 to 1) |
+| `predicted_margin` | Expected point margin, from the home team's side |
+| `kickoff` | Game start time (UTC) |
+| `season`, `week`, `slate_state` | Shown in the Home page heading |
+
+Team logos are loaded from ESPN's image server
+(`https://a.espncdn.com/i/teamlogos/nfl/500/<team>.png`).
+
+## Project structure
+
+```text
+src/
+  api/         download data from NoPunt
+  hooks/       usePicks and useMatchup (shared, cached data)
+  utils/       formatting helpers and the team/logo list
+  components/  reusable pieces (cards, badges, layout)
+  pages/       Home, Matchup, About, Not Found
+```
+
+## Challenges
+
+- **Predicted margin direction:** the API measures the margin from the home
+  team's side, so it had to be flipped when the model picks the away team.
+- **Time zones:** kickoff times arrive in UTC; `Intl.DateTimeFormat` converts
+  them to each visitor's local time.
+- **Sharing data between pages:** TanStack Query caches the API response, so
+  moving from Home to a Matchup page doesn't download the data again.
+- **Logo names:** a few team abbreviations differ between NoPunt and ESPN
+  (for example LA vs. lar, WAS vs. wsh), so the app keeps its own lookup table.
+- **Page refresh on the live site:** opening a /matchup/... link directly gave
+  a 404 until a `_redirects` file was added for Netlify.
+
+## Known bugs and limitations
+
+- Only the current week is shown; there is no way to browse past weeks.
+- If NoPunt renames a field, that information shows as blank.
+- Data can be up to 5 minutes old, so games in progress may lag behind.
+- Logos depend on ESPN's server; if it's unavailable, teams show as text.
+- Team logos are NFL trademarks and are used here for learning purposes only.
+
+## Credits
+
+Predictions by NoPunt (nopunt.com). Team logos via ESPN. For entertainment
+only; not betting advice.
