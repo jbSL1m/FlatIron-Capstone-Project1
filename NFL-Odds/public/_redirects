@@ -1,0 +1,4 @@
+# public/_redirects
+# For any address (/*), serve index.html with a normal "200 OK" status,
+# so React Router can show the right page.
+/*    /index.html   200
