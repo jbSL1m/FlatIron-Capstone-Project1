@@ -7,7 +7,7 @@ confident it is, and by how many points.
 **User goal:** As an NFL fan, I want to see this week's games and the model's
 pick for each one, so I can quickly tell who is favored and by how much.
 
-Live site: <your Netlify address here>
+Live site: <https://timely-paprenjak-1730fc.netlify.app/>
 
 ## Features
 
