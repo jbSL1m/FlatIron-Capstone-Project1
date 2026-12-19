@@ -2,7 +2,12 @@
 
 import { Link, useParams } from "react-router-dom";
 import { useMatchup } from "../hooks/usePicks";
+import { useTeamRecords } from "../hooks/useTeamRecords";
+import { useGameInfo, useLiveWinProbability } from "../hooks/useLiveGame";
 import PickDetail from "../components/PickDetail";
+import GameScore from "../components/GameScore";
+import LiveWinProbability from "../components/LiveWinProbability";
+import TeamRecords from "../components/TeamRecords";
 import LoadingState from "../components/LoadingState";
 import ErrorState from "../components/ErrorState";
 import { formatKickoff } from "../utilities/format";
@@ -15,7 +20,16 @@ export default function MatchupPage() {
 
   // Get the one game with that ID, plus the loading/error status.
   // If you came from the Home page, the data is already cached, so no new download.
-  const { game, isPending, isError, refetch } = useMatchup(gameId);
+  const { data: slate, game, isPending, isError, refetch } = useMatchup(gameId);
+
+  // The rest are extras: if one is still loading or its download fails,
+  // the page shows without it.
+  const { data: records } = useTeamRecords();
+  // Score, stadium and TV channel.
+  const info = useGameInfo(slate, game);
+  // Only downloaded while the game is being played.
+  const isLive = info?.state === "in";
+  const liveGame = useLiveWinProbability(gameId, isLive);
 
   // 1. Still downloading.
   if (isPending) {
@@ -49,17 +63,28 @@ export default function MatchupPage() {
         ← All matchups
       </Link>
 
-      {/* Both teams with 72px logos and full names. */}
+      {/* Both teams with 72px logos, full names and win-loss records. */}
       <h1 className="matchup-title">
-        <TeamBadge abbr={game.away_team} size={72} showName />
+        <TeamBadge abbr={game.away_team} size={72} showName record={records?.[game.away_team]?.overall} />
         <span className="at">@</span>
-        <TeamBadge abbr={game.home_team} size={72} showName />
+        <TeamBadge abbr={game.home_team} size={72} showName record={records?.[game.home_team]?.overall} />
       </h1>
 
       <p className="subtitle">{formatKickoff(game.kickoff_at)}</p>
 
-      {/* The five fields: away, home, pick, confidence, predicted margin. */}
-      <PickDetail pick={game} />
+      {/* The score, once the game has started. */}
+      {info && <GameScore game={game} info={info} />}
+
+      {/* Both teams' chances of winning, only while the game is being played. */}
+      {isLive && liveGame && (
+        <LiveWinProbability game={game} homeChance={liveGame.home_wp} />
+      )}
+
+      {/* Teams, stadium, TV channel and the model's pick. */}
+      <PickDetail pick={game} info={info} />
+
+      {/* Home record, road record and current streak. */}
+      {records && <TeamRecords game={game} records={records} />}
     </section>
   );
 }

@@ -14,6 +14,9 @@ Live site: <https://timely-paprenjak-1730fc.netlify.app/>
 - Home page with a card for every game this week, sorted by kickoff time
 - Team logos, kickoff times in your own time zone, and a confidence bar
 - Click any card to open a Matchup page with the full prediction
+- Each team's overall, home and road records and current streak on the Matchup page
+- Stadium, TV channel and score on the Matchup page
+- Live win probability while a game is being played (the page updates itself)
 - About page explaining the app and its data source
 - Loading, error and "not found" messages
 - Responsive layout: 1 column on phones, up to 3 on wide screens
@@ -56,6 +59,7 @@ This app uses the free NoPunt NFL picks API. No API key is needed.
 
 - Base URL: `https://www.nopunt.com/api`
 - Endpoint: `GET /picks.json` returns the current week's games and picks
+- Endpoint: `GET /live-wp.json` returns live win probability for games in progress
 - Limits: 60 requests per minute; responses are cached for about 5 minutes
 
 Fields used:
@@ -70,6 +74,13 @@ Fields used:
 | `kickoff` | Game start time (UTC) |
 | `season`, `week`, `slate_state` | Shown in the Home page heading |
 
+ESPN's public feeds supply the rest. They need no key, but they are not
+officially documented, so they could change. If one is unavailable, the Matchup
+page shows without that information.
+
+- Records and streaks: `https://site.api.espn.com/apis/v2/sports/football/nfl/standings`
+- Scores, stadiums and TV channels: `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard`
+
 Team logos are loaded from ESPN's image server
 (`https://a.espncdn.com/i/teamlogos/nfl/500/<team>.png`).
 
@@ -77,8 +88,8 @@ Team logos are loaded from ESPN's image server
 
 ```text
 src/
-  api/         download data from NoPunt
-  hooks/       usePicks and useMatchup (shared, cached data)
+  api/         download data from NoPunt and ESPN
+  hooks/       usePicks, useTeamRecords, useLiveGame (shared, cached data)
   utils/       formatting helpers and the team/logo list
   components/  reusable pieces (cards, badges, layout)
   pages/       Home, Matchup, About, Not Found
@@ -101,11 +112,13 @@ src/
 
 - Only the current week is shown; there is no way to browse past weeks.
 - If NoPunt renames a field, that information shows as blank.
-- Data can be up to 5 minutes old, so games in progress may lag behind.
+- Data can be up to 5 minutes old, and live win probability can also lag by about
+  5 minutes.
 - Logos depend on ESPN's server; if it's unavailable, teams show as text.
 - Team logos are NFL trademarks and are used here for learning purposes only.
 
 ## Credits
 
-Predictions by NoPunt (nopunt.com). Team logos via ESPN. For entertainment
+Predictions by NoPunt (nopunt.com). Team logos, records, scores and game
+info via ESPN. For entertainment
 only; not betting advice.

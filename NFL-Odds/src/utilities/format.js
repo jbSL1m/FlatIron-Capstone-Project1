@@ -27,3 +27,11 @@ export function formatKickoff(isoDate) {
         minute: "2-digit"
     }).format(new Date(isoDate));
 }
+
+// Turns ESPN's short streak (like "W2") into words (like "Won 2")
+export function formatStreak(streak) {
+    const words = { W: "Won", L: "Lost", T: "Tied" }
+    const word = words[streak?.[0]]
+    // Show a dash if there's no streak yet, e.g. before Week 1
+    return word ? `${word} ${streak.slice(1)}` : "–"
+}

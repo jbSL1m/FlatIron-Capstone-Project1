@@ -11,7 +11,8 @@ import { getTeam } from "../utilities/teams";
 //   isPick   - true if this is the model's pick (default false)
 //   size     - logo width and height in pixels (default 40)
 //   showName - true to show "Kansas City Chiefs" instead of "KC" (default false)
-export default function TeamBadge({ abbr, isPick = false, size = 40, showName = false }) {
+//   record   - win-loss record to show under the name, e.g. "9-4" (optional)
+export default function TeamBadge({ abbr, isPick = false, size = 40, showName = false, record }) {
   // Get the full name and logo address for this team.
   const team = getTeam(abbr);
 
@@ -38,7 +39,10 @@ export default function TeamBadge({ abbr, isPick = false, size = 40, showName = 
       )}
 
       {/* The full name or the abbreviation, depending on showName. */}
-      <span>{showName ? team.name : team.abbr}</span>
+      <span>
+        {showName ? team.name : team.abbr}
+        {record && <span className="team-record">{record}</span>}
+      </span>
 
       {isPick && <span className="pick-tag">Pick</span>}
     </span>

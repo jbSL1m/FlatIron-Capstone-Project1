@@ -2,7 +2,10 @@ import TeamBadge from "./TeamBadge";
 import ConfidenceBar from "./ConfidenceBar";
 import { formatMargin } from "../utilities/format";
 
-export default function PickDetail({ pick }) {
+// Props:
+//   pick - the game and the model's pick, from NoPunt
+//   info - stadium and TV channel, from ESPN (undefined until it loads)
+export default function PickDetail({ pick, info }) {
   return (
     // <dl> is a "description list": pairs of a label (<dt>) and its value (<dd>).
     <dl className="detail">
@@ -11,6 +14,24 @@ export default function PickDetail({ pick }) {
 
       <dt>Home team</dt>
       <dd>{pick.home_team}</dd>
+
+      {/* <>...</> groups a label and value without adding an extra element. */}
+      {info?.stadium && (
+        <>
+          <dt>Stadium</dt>
+          <dd>
+            {info.stadium}
+            {info.city && <span className="city">{info.city}</span>}
+          </dd>
+        </>
+      )}
+
+      {info?.tv && (
+        <>
+          <dt>TV channel</dt>
+          <dd>{info.tv}</dd>
+        </>
+      )}
 
       <dt>Model pick</dt>
       <dd>
