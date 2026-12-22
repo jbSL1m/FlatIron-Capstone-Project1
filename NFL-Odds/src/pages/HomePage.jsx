@@ -6,6 +6,8 @@ import MatchupGrid from '../components/MatchupGrid'
 import LoadingState from '../components/LoadingState'
 // Shown if the data request failed.
 import ErrorState from '../components/ErrorState'
+// Hook that fetches every game's score from ESPN.
+import { useScoreboard } from '../hooks/useLiveGame'
 
 // Maps the raw slate_state value from the API to a friendly heading.
 const STATUS_LABELS = {
@@ -19,6 +21,8 @@ export default function HomePage() {
     // Pull the request results out of the hook.
     // `isPending` is true while loading; `isError` is true if it failed.
     const { data, isPending, isError, refetch } = usePicks();
+        // Every game's score and status from ESPN (undefined until it loads).
+    const scoreboard = useScoreboard(data)
     // Each early return below shows a different screen, and stops the rest of the page from rendering.
     if (isPending) {
         return <LoadingState message="Loading this week's matchups..." />
@@ -47,7 +51,7 @@ export default function HomePage() {
                 </span>
             </p>
             {/* Pass the list of picks down to the grid to display. */}
-            <MatchupGrid picks={data.picks} />
+            <MatchupGrid picks={data.picks} scoreboard={scoreboard} />
         </section>
     )
 }

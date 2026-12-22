@@ -7,7 +7,7 @@ const SECOND = 1000
 const MINUTE = 60 * SECOND
 
 // Finds one NoPunt game in ESPN's list by matching both teams
-function findGame(scoreboard, game) {
+export function findGame(scoreboard, game) {
     return scoreboard?.find((item) =>
         item.homeEspn === TEAMS[game?.home_team]?.espn &&
         item.awayEspn === TEAMS[game?.away_team]?.espn
@@ -47,4 +47,25 @@ export function useLiveWinProbability(gameId, isLive) {
         retry: 2
     })
     return data?.find((item) => item.game_id === gameId)
+}
+
+// It uses the same queryKey as useGameInfo, so the Matchup page reuses this download too.
+export function useScoreboard(slate) {
+    const { data } = useQuery({
+        queryKey: ["scoreboard", slate?.season, slate?.week],
+        queryFn: () => fetchScoreboard(slate.season, slate.week),
+        enabled: Boolean(slate), // wait until the picks have loaded
+        staleTime: 30 * SECOND,
+        // Check every minute while any game is being played, every 5 minutes otherwise,
+        // and stop once every game is over (false = stop checking).
+        refetchInterval: (query) => {
+            const games = query.state.data
+            if (!games) return 5 * MINUTE
+            if (games.some((item) => item.state === "in")) return MINUTE
+            if (games.every((item) => item.state === "post")) return false
+            return 5 * MINUTE
+        },
+        retry: 2
+    })
+    return data
 }

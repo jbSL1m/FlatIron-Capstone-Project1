@@ -48,8 +48,8 @@ h1 { margin: 0 0 4px; }
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 .card {
-  display: block; padding: 16px; background: var(--card);
-  border: 1px solid var(--border); border-radius: 10px; /* rounded corners */
+  display: block; padding: 16px; background: #dae1fa; /* light blue, visible against the grey page */
+  border: 2px solid #000; border-radius: 10px; /* rounded corners, black outline */
   color: inherit; text-decoration: none; /* don't make the card text look like a link */
   transition: box-shadow 0.15s, transform 0.15s; /* smooth hover animation */
 }
@@ -135,3 +135,24 @@ h1 { margin: 0 0 4px; }
   display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
   font-size: 1.6rem;
 }
+
+/* ---------- Final scores (Home page cards) ---------- */
+.final { margin-top: 10px; }
+
+/* Small grey "FINAL" label. */
+.final-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 4px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; color: #fff; background: var(--muted);
+}
+
+/* Named final-score (not score) because .score is already used
+   by the score panel on the Matchup page. */
+.final-score { margin: 8px 0 4px; font-size: 1.3rem; color: var(--muted); }
+.final-winner { color: var(--text); font-weight: 700; }
+
+/* How the pick did: green, red or grey. */
+.outcome { margin: 0; font-size: 0.9rem; font-weight: 600; }
+.outcome-correct { color: #137333; }
+.outcome-missed { color: #b42318; }
+.outcome-tie { color: var(--muted); }
