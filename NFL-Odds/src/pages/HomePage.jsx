@@ -36,7 +36,8 @@ export default function HomePage() {
     // Main page content once data is ready.
     return (
         <section>
-            <h1>Week {data.week} Matchups</h1>
+            <h1 style={{ textAlign: 'center' }}>Week {data.week} Matchups</h1>
+            <h3>For more information including live score updates and live win probabilities, click on the desired matchup below.</h3>
 
             <p className="subtitle">
                 {data.season} season ·{" "}

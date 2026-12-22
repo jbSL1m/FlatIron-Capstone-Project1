@@ -1,11 +1,10 @@
 export default function AboutPage() {
     return (
         <section className= "about">
-            <h1>About NFL Matchups</h1> 
+            <h1 style={{ textAlign: 'center' }}>About NFL Matchups</h1> 
             <p>
-                NFL Matchups shows every game in the current NFL week.
-                A prediction model provides insights on which team is likely to 
-                win and how confident it is in that prediction along with the expected point margin.
+                NFL Matchups shows every game in the current NFL week. On the Home page you can select which matchup you would like more information about.
+                You will then be taken to a detailed view of that matchup to include: Live score updates, live win probabilities, and other relevant game information.                
             </p>
 
             <p>
